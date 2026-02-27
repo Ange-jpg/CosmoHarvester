@@ -1,0 +1,152 @@
+🚀 CosmoHarvester
+
+CosmoHarvester es un microservicio backend desarrollado en Node.js + TypeScript que extrae y normaliza noticias públicas de NASA y las almacena en una base de datos PostgreSQL.
+
+El proyecto está diseñado bajo una arquitectura modular y escalable, aplicando buenas prácticas de separación de responsabilidades y tipado fuerte.
+
+📌 Objetivo
+
+Construir un sistema de ingesta de datos que:
+
+Extraiga noticias públicas desde el portal oficial
+
+Normalice la información
+
+Evite duplicados
+
+Persista los datos en PostgreSQL
+
+Exponga una API REST para su consulta
+
+Este proyecto tiene fines educativos y de portafolio.
+
+🏗️ Arquitectura
+
+El sistema sigue una arquitectura modular por capas:
+
+src/
+ ├── config/
+ ├── database/
+ ├── modules/
+ │    └── news/
+ │         ├── news.types.ts
+ │         ├── news.scraper.ts
+ │         ├── news.service.ts
+ │         ├── news.repository.ts
+ │         ├── news.controller.ts
+ │         └── news.routes.ts
+ ├── shared/
+ ├── app.ts
+ └── server.ts
+
+ Capas
+
+Scraper → Extrae y parsea el HTML
+
+Service → Aplica lógica de negocio
+
+Repository → Maneja persistencia con Prisma
+
+Controller → Gestiona peticiones HTTP
+
+Routes → Define endpoints
+
+🛠️ Stack Tecnológico
+
+Node.js
+
+TypeScript
+
+Express
+
+Axios
+
+Cheerio
+
+PostgreSQL
+
+Prisma ORM
+
+Docker (opcional)
+
+🗄️ Modelo de Datos
+
+model News {
+  id          Int      @id @default(autoincrement())
+  title       String
+  link        String   @unique
+  summary     String?
+  source      String
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+}
+
+Se utiliza una restricción @unique en link para prevenir duplicados.
+
+⚙️ Instalación
+1️⃣ Clonar repositorio
+
+git clone https://github.com/tuusuario/cosmo-harvester.git
+cd cosmo-harvester
+
+2️⃣ Instalar dependencias
+
+npm install
+
+3️⃣ Configurar variables de entorno
+
+Crear archivo .env:
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/cosmo
+PORT=3000
+
+4️⃣ Ejecutar migraciones
+
+npx prisma migrate dev
+
+5️⃣ Ejecutar servidor
+
+npm run dev
+
+📡 Endpoints
+Ejecutar scraping manual
+
+Este endpoint:
+
+Ejecuta el scraper
+
+Persiste nuevas noticias
+
+Ignora duplicados
+
+Devuelve cantidad de registros insertados
+
+Obtener noticias
+
+GET /api/news
+GET /api/news?limit=10
+GET /api/news?source=NASA
+
+🔎 Flujo del Sistema
+
+Cliente envía POST /scrape
+
+Scraper obtiene HTML
+
+Cheerio parsea el DOM
+
+Service valida y normaliza
+
+Repository persiste en PostgreSQL
+
+API responde con resultado
+
+⚖️ Consideraciones Legales
+
+Solo se extrae información pública institucional.
+
+No se eluden mecanismos de autenticación.
+
+No se recolectan datos personales.
+
+No se realizan solicitudes masivas que afecten disponibilidad.
+
